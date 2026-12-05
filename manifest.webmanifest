@@ -1,0 +1,22 @@
+{
+  "name": "Iʿânat al-Mustafîd — Explication du Kitâb at-Tawhîd",
+  "short_name": "Kitâb at-Tawhîd",
+  "description": "Traduction française intégrale d’Iʿânat al-Mustafîd bi-charh Kitâb at-Tawhîd (Cheikh Sâlih al-Fawzân), lisible hors connexion.",
+  "lang": "fr",
+  "dir": "ltr",
+  "id": "./",
+  "start_url": "./index.html",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "any",
+  "background_color": "#f7f2e8",
+  "theme_color": "#1f5c4a",
+  "categories": ["books", "education"],
+  "icons": [
+    { "src": "icons/icon-192.png", "sizes": "192x192", "type": "image/png", "purpose": "any" },
+    { "src": "icons/icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any" },
+    { "src": "icons/icon-maskable-192.png", "sizes": "192x192", "type": "image/png", "purpose": "maskable" },
+    { "src": "icons/icon-maskable-512.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable" },
+    { "src": "favicon.svg", "sizes": "any", "type": "image/svg+xml", "purpose": "any" }
+  ]
+}
