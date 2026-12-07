@@ -500,3 +500,6 @@ p.ar-bloc.coran + p.trad::after {
 .etat-hl { color: var(--encre-3); font-size: .82em; margin: 1.1em auto 0; max-width: 32em; }
 .etat-hl.ok { color: var(--accent); }
 .etat-hl[hidden] { display: none; }
+.lien-apk { margin: .9em 0 0; font-size: .88em; }
+.lien-apk[hidden] { display: none; }
+.lien-apk a { color: var(--accent); }

@@ -21,8 +21,8 @@
 <link rel="preload" href="fonts/source-serif-4-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="fonts/cormorant-garamond-latin-600-normal.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="fonts/amiri-arabic-400-normal.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="fonts/fonts.css?v=20261205">
-<link rel="stylesheet" href="style.css?v=20261205">
+<link rel="stylesheet" href="fonts/fonts.css?v=20261207">
+<link rel="stylesheet" href="style.css?v=20261207">
 </head>
 <body>
 <main>
@@ -53,6 +53,7 @@
           <strong>Partager</strong> → <strong>Sur l’écran d’accueil</strong>.</p>
         <p class="installer-note">Le livre se lira ensuite hors connexion, comme une application.</p>
       </div>
+      <p class="lien-apk" id="lien-apk" hidden><a id="lien-apk-a" href="#">Télécharger l’application Android (APK)</a></p>
       <p class="etat-hl" id="etat-hl" role="status" hidden></p>
       <div class="couv-filet" aria-hidden="true"></div>
       <p class="couv-info">67 chapitres · versets et hadiths en arabe vocalisé, avec leur traduction et leurs références</p>
@@ -78,11 +79,11 @@
   </div>
 </main>
 <footer class="pied">Iʿânat al-Mustafîd bi-charh Kitâb at-Tawhîd — traduction française<br><a href="ajouter-chapitre.html" style="color:var(--encre-3);font-size:13px">Préparer un chapitre</a></footer>
-<script src="sommaire.js?v=20261205" defer></script>
+<script src="sommaire.js?v=20261207" defer></script>
 <script>
 (function () {
   var standalone = window.matchMedia('(display-mode: standalone)').matches || window.navigator.standalone === true;
-  if (standalone) return;
+  if (standalone || window.Capacitor) return;
   var ua = navigator.userAgent;
   var ios = /iPhone|iPad|iPod/.test(ua) || (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1);
   if (ios) { document.getElementById('installer-ios').hidden = false; return; }
@@ -100,7 +101,7 @@
 </script>
 <script>
 (function () {
-  if (!('serviceWorker' in navigator) || location.protocol === 'file:') return;
+  if (!('serviceWorker' in navigator) || location.protocol === 'file:' || window.Capacitor) return;
   var el = document.getElementById('etat-hl'), fini = false, demande = 0;
   navigator.serviceWorker.addEventListener('message', function (e) {
     var d = e.data; if (!d || d.type !== 'etat') return;
@@ -122,6 +123,18 @@
     }
     tour();
   });
+})();
+</script>
+<script>
+(function () {
+  // Lien vers l'APK Android publié automatiquement par GitHub (Releases), affiché sur Android hors application.
+  if (window.Capacitor || !/Android/i.test(navigator.userAgent)) return;
+  var h = location.hostname, m = h.match(/^([^.]+)\.github\.io$/);
+  if (!m) return;
+  var depot = location.pathname.split('/')[1];
+  if (!depot || /\.html$/.test(depot)) return;
+  document.getElementById('lien-apk-a').href = 'https://github.com/' + m[1] + '/' + depot + '/releases/latest/download/kitab-at-tawhid.apk';
+  document.getElementById('lien-apk').hidden = false;
 })();
 </script>
 </body>

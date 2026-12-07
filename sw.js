@@ -1,6 +1,6 @@
 /* Service worker — lecture hors connexion d'Iʿânat al-Mustafîd.
    À chaque mise à jour du site, change VERSION (par ex. la date) pour que les lecteurs reçoivent les nouveaux fichiers. */
-const VERSION = 'tawhid-20261205';
+const VERSION = 'tawhid-20261207';
 const FICHIERS = [
   "./",
   "chapitre-01.html",

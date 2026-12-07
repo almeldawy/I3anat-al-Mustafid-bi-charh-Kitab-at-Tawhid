@@ -22,8 +22,8 @@
 <link rel="preload" href="fonts/source-serif-4-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="fonts/cormorant-garamond-latin-600-normal.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="fonts/amiri-arabic-400-normal.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="fonts/fonts.css?v=20261205">
-<link rel="stylesheet" href="style.css?v=20261205">
+<link rel="stylesheet" href="fonts/fonts.css?v=20261207">
+<link rel="stylesheet" href="style.css?v=20261207">
 <style>
   .outil { max-width: 860px; margin: 0 auto; }
   .outil h1 { font-family: "Cormorant Garamond", serif; font-size: 38px; text-align: center; margin: 10px 0 6px; }
@@ -93,7 +93,7 @@
 </div>
 </main>
 <footer class="pied">Iʿânat al-Mustafîd bi-charh Kitâb at-Tawhîd — traduction française</footer>
-<script src="sommaire.js?v=20261205" defer></script>
+<script src="sommaire.js?v=20261207" defer></script>
 <script src="https://cdn.jsdelivr.net/npm/mammoth@1.8.0/mammoth.browser.min.js"></script>
 <script>
 (function () {
@@ -175,10 +175,10 @@
 
     var corps = art.innerHTML.replace(/(<\/(p|h2|h3|div|ul|ol|li|header)>)/g, "$1\n").replace(/\n{2,}/g, "\n");
     pageHtml = '<!doctype html>\n<html lang="fr">\n<head>\n<meta charset="utf-8">\n<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">\n' +
-      '<title>' + esc(KTT.typo(titre)) + ' — Iʿânat al-Mustafîd</title>\n<link rel="icon" href="favicon.svg" type="image/svg+xml">\n<link rel="manifest" href="manifest.webmanifest">\n<link rel="apple-touch-icon" href="icons/apple-touch-icon.png">\n<meta name="apple-mobile-web-app-capable" content="yes">\n<link rel="preload" href="fonts/source-serif-4-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>\n<link rel="preload" href="fonts/cormorant-garamond-latin-600-normal.woff2" as="font" type="font/woff2" crossorigin>\n<link rel="preload" href="fonts/amiri-arabic-400-normal.woff2" as="font" type="font/woff2" crossorigin>\n<link rel="stylesheet" href="fonts/fonts.css?v=20261205">
-<link rel="stylesheet" href="fonts/fonts.css?v=20261205">\n<link rel="stylesheet" href="style.css?v=20261205">\n</head>\n<body>\n<main>\n' +
+      '<title>' + esc(KTT.typo(titre)) + ' — Iʿânat al-Mustafîd</title>\n<link rel="icon" href="favicon.svg" type="image/svg+xml">\n<link rel="manifest" href="manifest.webmanifest">\n<link rel="apple-touch-icon" href="icons/apple-touch-icon.png">\n<meta name="apple-mobile-web-app-capable" content="yes">\n<link rel="preload" href="fonts/source-serif-4-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>\n<link rel="preload" href="fonts/cormorant-garamond-latin-600-normal.woff2" as="font" type="font/woff2" crossorigin>\n<link rel="preload" href="fonts/amiri-arabic-400-normal.woff2" as="font" type="font/woff2" crossorigin>\n<link rel="stylesheet" href="fonts/fonts.css?v=20261207">
+<link rel="stylesheet" href="fonts/fonts.css?v=20261207">\n<link rel="stylesheet" href="style.css?v=20261207">\n</head>\n<body>\n<main>\n' +
       '<article data-normalise="1">\n' + corps + '\n</article>\n</main>\n' +
-      '<footer class="pied">Iʿânat al-Mustafîd bi-charh Kitâb at-Tawhîd — traduction française</footer>\n<script src="sommaire.js?v=20261205" defer><\/script>\n</body>\n</html>\n';
+      '<footer class="pied">Iʿânat al-Mustafîd bi-charh Kitâb at-Tawhîd — traduction française</footer>\n<script src="sommaire.js?v=20261207" defer><\/script>\n</body>\n</html>\n';
 
     var js = function (s) { return JSON.stringify(s); };
     $("code").value = '  { fichier: ' + js(page.fichier) + ', numero: ' + n + ', titre: ' + js(titre) + (titreAr ? ', titreAr: ' + js(titreAr) : "") + ' },';

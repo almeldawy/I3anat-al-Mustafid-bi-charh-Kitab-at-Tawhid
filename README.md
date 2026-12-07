@@ -81,3 +81,10 @@ Paramètres du dépôt → **Pages** → Source : *Deploy from a branch* → bra
 - Le service worker ne fonctionne qu'en ligne via https (GitHub Pages) ou `localhost`, pas en ouvrant les fichiers directement depuis le disque.
 - Accueil : bouton « Installer l'application » (Android, PC — Chrome/Edge, apparaît seulement si l'installation est possible) ; sur iPhone/iPad, rappel « Partager → Sur l'écran d'accueil ». Rien n'est affiché si l'application est déjà ouverte en mode installé.
 - Sur l'accueil, une ligne indique l'état : « Enregistrement du livre pour la lecture hors connexion… 45 / 99 », puis « ✓ Le livre est enregistré sur cet appareil ». Attendre le ✓ (en ligne) avant de couper la connexion. Sur iPhone/iPad, l'application installée a son propre stockage : l'ouvrir une fois en ligne depuis l'icône.
+
+## Application Android (APK) construite automatiquement
+
+- `.github/workflows/apk.yml` : à chaque envoi (push) sur GitHub, GitHub Actions construit l'APK du livre (Capacitor, livre entièrement inclus, lisible hors connexion) et le publie dans l'onglet **Releases** du dépôt (`kitab-at-tawhid.apk`). Le numéro de version augmente à chaque construction ; un téléphone qui a déjà l'appli se met à jour en installant le nouvel APK.
+- Lien permanent vers la dernière version : `https://github.com/<compte>/<dépôt>/releases/latest/download/kitab-at-tawhid.apk` (affiché automatiquement sur l'accueil quand on visite le site depuis un téléphone Android).
+- `apk/res/` : icônes et écran de démarrage de l'appli. `apk/kitab-tawhid.keystore` : clé de signature (ne pas la supprimer ni la remplacer, sinon les mises à jour de l'appli ne s'installeront plus par-dessus l'ancienne). Pour la garder privée, on peut la mettre dans les secrets du dépôt (`ANDROID_KEYSTORE_BASE64`, `ANDROID_KEYSTORE_PASSWORD`) : le workflow les utilise en priorité.
+- Le dossier `.github` est caché sur certains ordinateurs : s'il n'apparaît pas lors de l'envoi sur GitHub, créez le fichier à la main (« Add file → Create new file », nom `.github/workflows/apk.yml`) et collez-y le contenu.
