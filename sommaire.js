@@ -517,7 +517,7 @@ var TOTAL_CHAPITRES = 67;
         (prec ? '<a class="pn pn-prec" href="' + esc(prec.fichier) + '"><span>← ' + esc(libelle(prec)) + '</span><strong>' + esc(typo(prec.titre)) + '</strong></a>'
               : '<a class="pn pn-prec" href="index.html"><span>← Accueil</span><strong>Sommaire du livre</strong></a>') +
         (suiv ? '<a class="pn pn-suiv" href="' + esc(suiv.fichier) + '"><span>' + esc(libelle(suiv)) + ' →</span><strong>' + esc(typo(suiv.titre)) + '</strong></a>'
-              : '<div class="pn pn-suiv pn-attente"><span>Suite</span><strong>Le prochain chapitre sera mis en ligne prochainement, si Allah le veut.</strong></div>');
+              : '<a class="pn pn-suiv" href="index.html"><span>Fin du livre →</span><strong>Retour au sommaire</strong></a>');
       article.parentNode.insertBefore(pied, article.nextSibling);
     }
 
