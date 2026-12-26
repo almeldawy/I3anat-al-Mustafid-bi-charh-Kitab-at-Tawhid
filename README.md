@@ -4,7 +4,7 @@ Site de lecture de la traduction française du commentaire du Cheikh Sâlih ibn 
 
 ## Mise en page
 
-Depuis le 27/12/2026, le site reprend la présentation d’Al-Fiqh al-Muyassar : menu vert à gauche (Sommaire, Marque-pages, Progression), recherche, thème Clair / Sombre / Auto, taille du texte A− / A+, page en carte. Fichiers communs : `assets/style.css`, `assets/app.js`, `assets/pwa.js`. Les anciens `sommaire.js`, `style.css` et `fonts/fonts.css` ne servent plus qu’à l’outil `ajouter-chapitre.html`.
+Depuis le 27/12/2026, le site reprend la présentation d’Al-Fiqh al-Muyassar : menu vert à gauche (Sommaire, Marque-pages, Progression), recherche, thème Clair / Sombre / Auto, taille du texte A− / A+, page en carte. Fichiers communs : `assets/style.css`, `assets/app.js`, `assets/pwa.js`. Le livre est complet (67 chapitres) : l’ancien outil d’ajout de chapitre a été retiré.
 
 ## Organisation du dépôt
 
@@ -12,40 +12,14 @@ Tous les fichiers sont à la racine du dépôt :
 
 | Fichier | Rôle |
 |---|---|
-| `index.html` | Page d'accueil : présentation du livre, avancement, sommaire |
+| `index.html` | Couverture du livre |
 | `introduction.html` | Introduction du livre |
 | `introduction-commentateur.html` | Introduction du commentateur |
 | `chapitre-01.html` … `chapitre-67.html` | Un fichier par chapitre |
-| `sommaire.js` | **La liste des pages** : menu de gauche, sommaire de l'accueil, boutons précédent/suivant |
-| `style.css` | La mise en forme commune à toutes les pages |
+| `assets/` | Mise en forme (`style.css`), menu, marque-pages et progression (`app.js`), hors connexion (`pwa.js`) |
+| `sw.js` | Enregistrement du livre sur l’appareil pour la lecture hors connexion |
 | `fonts/` | Les polices du site (hébergées avec le site, sans appel à Google) — à déposer avec le reste |
 | `favicon.svg` | L'icône du site dans l'onglet du navigateur |
-
-## Ajouter un nouveau chapitre
-
-### Méthode simple (recommandée)
-
-1. Ouvrez la page **`ajouter-chapitre.html`** du site (lien discret en bas de l'accueil).
-2. Déposez le fichier Word du chapitre (ou collez son texte), vérifiez le numéro et le titre, ajoutez le titre arabe.
-3. Cliquez sur **Mettre en forme** : un aperçu s'affiche avec la présentation du site.
-4. **Téléchargez** la page (`chapitre-12.html`…) et déposez-la sur GitHub (*Add file → Upload files*).
-5. **Copiez la ligne** proposée et collez-la à la fin de la liste `PAGES` dans `sommaire.js` (crayon ✎ sur GitHub).
-
-### Si vous déposez directement votre propre fichier HTML
-
-Nommez-le `chapitre-12.html` (toujours deux chiffres), ajoutez sa ligne dans `sommaire.js`, et vérifiez qu'il contient la ligne
-`<script src="sommaire.js" defer></script>` avant `</body>`. La mise en forme est alors corrigée automatiquement à l'affichage
-(polices, espaces, guillemets, retours à la ligne, arabe, poèmes) et le titre est ajouté d'après `sommaire.js`.
-
-### Ce que la mise en forme automatique corrige
-
-- polices et couleurs venant de Word / Google Docs (supprimées : toutes les pages ont la même police) ;
-- espaces en trop, espaces insécables avant « : ; ! ? » et à l'intérieur des « guillemets » ;
-- apostrophes typographiques (’), points de suspension (…), guillemets droits "…" → « … » ;
-- paragraphes coupés au milieu d'une phrase (recollés) et doubles retours à la ligne ;
-- versets et hadiths en arabe placés dans des encadrés, suivis de leur traduction ;
-- arabe mélangé au français dans un même paragraphe (séparé) ;
-- vers de poésie arabe regroupés (deux hémistiches par ligne) avec leur traduction regroupée.
 
 ## Mise en forme du texte arabe dans un chapitre
 
