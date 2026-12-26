@@ -2,6 +2,10 @@
 
 Site de lecture de la traduction française du commentaire du Cheikh Sâlih ibn Fawzân al-Fawzân sur le *Kitâb at-Tawhîd* du Cheikh Muhammad ibn ʿAbd al-Wahhâb.
 
+## Mise en page
+
+Depuis le 27/12/2026, le site reprend la présentation d’Al-Fiqh al-Muyassar : menu vert à gauche (Sommaire, Marque-pages, Progression), recherche, thème Clair / Sombre / Auto, taille du texte A− / A+, page en carte. Fichiers communs : `assets/style.css`, `assets/app.js`, `assets/pwa.js`. Les anciens `sommaire.js`, `style.css` et `fonts/fonts.css` ne servent plus qu’à l’outil `ajouter-chapitre.html`.
+
 ## Organisation du dépôt
 
 Tous les fichiers sont à la racine du dépôt :

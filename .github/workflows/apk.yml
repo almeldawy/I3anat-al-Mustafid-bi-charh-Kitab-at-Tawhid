@@ -38,7 +38,9 @@ jobs:
           mkdir -p build-apk/www
           rsync -a ./ build-apk/www/ \
             --exclude '.git' --exclude '.github' --exclude 'build-apk' --exclude 'apk' \
-            --exclude '*.md' --exclude 'ajouter-chapitre.html' --exclude 'modele-chapitre.html'
+            --exclude '*.md' --exclude 'ajouter-chapitre.html' --exclude 'modele-chapitre.html' \
+            --exclude '/sommaire.js' --exclude '/style.css' --exclude '/fonts/fonts.css' \
+            --exclude '/fonts/cormorant-*' --exclude '/fonts/source-serif-*' --exclude '/fonts/amiri-latin*'
 
       - name: Créer le projet Android (Capacitor)
         working-directory: build-apk
