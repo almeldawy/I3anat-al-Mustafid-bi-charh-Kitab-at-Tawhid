@@ -26,7 +26,7 @@ function toast(m){var t=$('#toast');t.textContent=m;t.classList.add('on');clearT
 /* thème et taille */
 var mq=matchMedia('(prefers-color-scheme: dark)');
 function applyTheme(){var m=ui.theme||'auto',d=m==='dark'||(m==='auto'&&mq.matches);root.dataset.theme=d?'dark':'light';
- var meta=$('meta[name=theme-color]');meta.content=d?'#0e1311':'#17402f';
+ var meta=$('meta[name=theme-color]');meta.content=d?'#130e12':'#4d2345';
  $$('[data-theme-set]').forEach(function(b){b.setAttribute('aria-pressed',b.dataset.themeSet===m)})}
 function setTheme(m){ui.theme=m;save(U,ui);applyTheme()}
 $('#theme').onclick=function(){setTheme(root.dataset.theme==='dark'?'light':'dark')};
